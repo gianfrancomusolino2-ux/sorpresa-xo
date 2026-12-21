@@ -26,7 +26,7 @@ footer{text-align:center;color:#9b9b9b;font-size:12px;padding:28px 20px 42px;lin
 <script>
 const xo=document.getElementById('xo'),v=document.getElementById('v');
 xo.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-addEventListener('scroll',()=>{document.body.classList.toggle('scrolled',scrollY>40);document.querySelector('.scroll').style.opacity=scrollY>40?'0':'1';},{passive:true});
+addEventListener('scroll',()=>{document.body.classList.toggle('scrolled',scrollY>40);let a=document.querySelector('.scroll');a.style.display=scrollY>40?'none':'block';},{passive:true});
 document.getElementById('play').addEventListener('click',async()=>{document.getElementById('play').style.display='none';v.muted=false;try{await v.requestFullscreen()}catch(e){try{v.webkitEnterFullscreen()}catch(e){}}v.play()});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
 document.querySelectorAll('.fade').forEach(e=>io.observe(e));
